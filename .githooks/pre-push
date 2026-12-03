@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Version-controlled pre-push check.
+#
+# Enable once per clone with the documented setup command:
+#   npm run setup:hooks
+#
+# Blocks a normal push when the required local checks fail. Bypassing with
+# --no-verify is discouraged; CI enforces the same checks.
+
+set -euo pipefail
+
+echo "pre-push: running inventory check..."
+npm run inventory:check
+
+echo "pre-push: running test suite..."
+npm test
+
+echo "pre-push: all required checks passed."

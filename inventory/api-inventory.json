@@ -1,0 +1,626 @@
+{
+  "source": {
+    "title": "Eurostat SDMX RESTful API",
+    "specVersion": "1.0",
+    "specFormat": "openapi-3.0.0",
+    "specPath": "inventory/openapi/sdmx-rest.yaml",
+    "specUrl": "https://ec.europa.eu/eurostat/api/dissemination/swagger-ui/sdmx-rest.yaml",
+    "specSha256": "8cc466bd116c92fa730e0069c836e8088502bc8be825d33a7b66993c4b4c16d5",
+    "retrievedAt": "2026-12-02",
+    "authentication": "none (public API)",
+    "servers": {
+      "main": "https://ec.europa.eu/eurostat/api/dissemination",
+      "comext": "https://ec.europa.eu/eurostat/api/comext/dissemination"
+    },
+    "checkedSha256": "8cc466bd116c92fa730e0069c836e8088502bc8be825d33a7b66993c4b4c16d5"
+  },
+  "totals": {
+    "specOperations": 30,
+    "documentedOperations": 30,
+    "implementedOperations": 30,
+    "distinctServiceTools": 23
+  },
+  "operations": [
+    {
+      "operationId": "async-data",
+      "apiVersion": "ASYNC 1.0",
+      "method": "GET",
+      "path": "/1.0/async/data/{uuid}",
+      "tool": "eurostat_async_data",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Download the result of a completed asynchronous data extraction.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "async-status",
+      "apiVersion": "ASYNC 1.0",
+      "method": "GET",
+      "path": "/1.0/async/status/{uuid}",
+      "tool": "eurostat_async_status",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Check the processing status of an asynchronous data extraction.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "catalogue-dcat",
+      "apiVersion": "CATALOGUE",
+      "method": "GET",
+      "path": "/catalogue/dcat/{agencyID}",
+      "tool": "eurostat_catalogue_dcat",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get the DCAT-AP catalogue for an agency.",
+      "notes": "Covered by eurostat_catalogue_dcat when the optional extractionType argument is omitted.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "catalogue-dcat-extraction",
+      "apiVersion": "CATALOGUE",
+      "method": "GET",
+      "path": "/catalogue/dcat/{agencyID}/{extractionType}",
+      "tool": "eurostat_catalogue_dcat",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get the DCAT-AP catalogue for an agency (FULL or UPDATES extraction).",
+      "notes": "Covered by eurostat_catalogue_dcat when the optional extractionType argument is provided.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "catalogue-metabase",
+      "apiVersion": "CATALOGUE",
+      "method": "GET",
+      "path": "/catalogue/metabase.txt.gz",
+      "tool": "eurostat_catalogue_metabase",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Download the gzip metabase listing every dataset/dimension/value combination.",
+      "notes": "Large download; the tool gunzips and enforces the configured response size limit.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "catalogue-rss",
+      "apiVersion": "CATALOGUE",
+      "method": "GET",
+      "path": "/catalogue/rss/{language}/statistics-update.rss",
+      "tool": "eurostat_catalogue_rss",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "RSS feed of dataset updates (en, fr or de).",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "catalogue-toc-xsd",
+      "apiVersion": "CATALOGUE",
+      "method": "GET",
+      "path": "/catalogue/toc/TableOfContent.xsd",
+      "tool": "eurostat_catalogue_toc_schema",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "XML schema (XSD) of the table-of-contents XML format.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "catalogue-toc-txt",
+      "apiVersion": "CATALOGUE",
+      "method": "GET",
+      "path": "/catalogue/toc/txt",
+      "tool": "eurostat_catalogue_toc_txt",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Tab-separated table of contents of all disseminated datasets.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/server.integration.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "catalogue-toc-xml",
+      "apiVersion": "CATALOGUE",
+      "method": "GET",
+      "path": "/catalogue/toc/xml",
+      "tool": "eurostat_catalogue_toc_xml",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "XML table of contents of all disseminated datasets.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx21-categorisation",
+      "apiVersion": "SDMX 2.1",
+      "method": "GET",
+      "path": "/sdmx/2.1/categorisation/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx21_categorisation",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get categorisations (dataset-to-category links) following SDMX 2.1.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx21-categoryscheme",
+      "apiVersion": "SDMX 2.1",
+      "method": "GET",
+      "path": "/sdmx/2.1/categoryscheme/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx21_categoryscheme",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get category schemes (navigation tree) following SDMX 2.1.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx21-codelist",
+      "apiVersion": "SDMX 2.1",
+      "method": "GET",
+      "path": "/sdmx/2.1/codelist/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx21_codelist",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get code lists (dimension values and labels) following SDMX 2.1.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx21-conceptscheme",
+      "apiVersion": "SDMX 2.1",
+      "method": "GET",
+      "path": "/sdmx/2.1/conceptscheme/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx21_conceptscheme",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get concept schemes following SDMX 2.1.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx21-contentconstraint",
+      "apiVersion": "SDMX 2.1",
+      "method": "GET",
+      "path": "/sdmx/2.1/contentconstraint/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx21_contentconstraint",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get content constraints (valid dimension values) following SDMX 2.1.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx21-data",
+      "apiVersion": "SDMX 2.1",
+      "method": "GET",
+      "path": "/sdmx/2.1/data/{flow}/{key}",
+      "tool": "eurostat_sdmx21_data",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Download data (full or filtered) for a dataflow following SDMX 2.1.",
+      "notes": "Optional format=TSV|SDMX-CSV|JSON query parameter is documented in the official SDMX 2.1 detailed guidelines (provenance: detailed-guidelines).",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/server.integration.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx21-dataflow",
+      "apiVersion": "SDMX 2.1",
+      "method": "GET",
+      "path": "/sdmx/2.1/dataflow/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx21_dataflow",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get dataflow definitions (dataset list / dataset metadata) following SDMX 2.1.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx21-datastructure",
+      "apiVersion": "SDMX 2.1",
+      "method": "GET",
+      "path": "/sdmx/2.1/datastructure/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx21_datastructure",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get data structure definitions (DSD) following SDMX 2.1.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-data-full",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/data/dataflow/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx30_data",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Download data for a dataflow following SDMX 3.0 (no series key).",
+      "notes": "Covered by eurostat_sdmx30_data when the optional key argument is omitted.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-data-key",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/data/dataflow/{agencyID}/{resourceID}/{version}/{key}",
+      "tool": "eurostat_sdmx30_data",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Download data for a dataflow and series key following SDMX 3.0.",
+      "notes": "Covered by eurostat_sdmx30_data when the optional key argument is provided.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-codelist",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/codelist/{agencyID}/{resourceID}",
+      "tool": "eurostat_sdmx30_codelist",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get code lists following SDMX 3.0 (latest version).",
+      "notes": "Covered by eurostat_sdmx30_codelist when the optional version argument is omitted.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-codelist-version",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/codelist/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx30_codelist",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get a specific code list version following SDMX 3.0.",
+      "notes": "Covered by eurostat_sdmx30_codelist when the optional version argument is provided.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-conceptscheme",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/conceptscheme/{agencyID}/{resourceID}",
+      "tool": "eurostat_sdmx30_conceptscheme",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get concept schemes following SDMX 3.0 (latest version).",
+      "notes": "Covered by eurostat_sdmx30_conceptscheme when the optional version argument is omitted.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-conceptscheme-version",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/conceptscheme/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx30_conceptscheme",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get a specific concept scheme version following SDMX 3.0.",
+      "notes": "Covered by eurostat_sdmx30_conceptscheme when the optional version argument is provided.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-dataconstraint",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/dataconstraint/{agencyID}/{resourceID}",
+      "tool": "eurostat_sdmx30_dataconstraint",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get data constraints following SDMX 3.0 (latest version).",
+      "notes": "Covered by eurostat_sdmx30_dataconstraint when the optional version argument is omitted.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-dataconstraint-version",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/dataconstraint/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx30_dataconstraint",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get a specific data constraint version following SDMX 3.0.",
+      "notes": "Covered by eurostat_sdmx30_dataconstraint when the optional version argument is provided.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-dataflow",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/dataflow/{agencyID}/{resourceID}",
+      "tool": "eurostat_sdmx30_dataflow",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get dataflow definitions following SDMX 3.0 (latest version).",
+      "notes": "Covered by eurostat_sdmx30_dataflow when the optional version argument is omitted.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-dataflow-version",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/dataflow/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx30_dataflow",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get a specific dataflow definition version following SDMX 3.0.",
+      "notes": "Covered by eurostat_sdmx30_dataflow when the optional version argument is provided.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-datastructure",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/datastructure/{agencyID}/{resourceID}",
+      "tool": "eurostat_sdmx30_datastructure",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get data structure definitions following SDMX 3.0 (latest version).",
+      "notes": "Covered by eurostat_sdmx30_datastructure when the optional version argument is omitted.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "sdmx30-structure-datastructure-version",
+      "apiVersion": "SDMX 3.0",
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/datastructure/{agencyID}/{resourceID}/{version}",
+      "tool": "eurostat_sdmx30_datastructure",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get a specific data structure definition version following SDMX 3.0.",
+      "notes": "Covered by eurostat_sdmx30_datastructure when the optional version argument is provided.",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "operationId": "statistics-data",
+      "apiVersion": "STATISTICS 1.0",
+      "method": "GET",
+      "path": "/statistics/1.0/data/{datasetCode}",
+      "tool": "eurostat_statistics_data",
+      "classification": "read-only",
+      "permissions": "public",
+      "status": "implemented",
+      "description": "Get dataset data in JSON-stat 2.0 with dimension filters (statistics API).",
+      "tests": [
+        "tests/eurostat-service.test.js",
+        "tests/server.integration.test.js",
+        "tests/inventory.test.js"
+      ]
+    }
+  ],
+  "convenienceTools": [
+    {
+      "tool": "eurostat_sbs_datasets",
+      "buildsOn": [
+        "catalogue-toc-txt"
+      ],
+      "classification": "read-only",
+      "description": "List Structural Business Statistics datasets by filtering the catalogue table of contents on SBS dataset code prefixes."
+    }
+  ],
+  "specOperations": [
+    {
+      "method": "GET",
+      "path": "/sdmx/2.1/data/{flow}/{key}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/data/dataflow/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/data/dataflow/{agencyID}/{resourceID}/{version}/{key}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/2.1/dataflow/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/2.1/contentconstraint/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/2.1/datastructure/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/2.1/conceptscheme/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/2.1/codelist/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/dataflow/{agencyID}/{resourceID}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/dataflow/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/dataconstraint/{agencyID}/{resourceID}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/dataconstraint/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/datastructure/{agencyID}/{resourceID}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/datastructure/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/conceptscheme/{agencyID}/{resourceID}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/conceptscheme/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/codelist/{agencyID}/{resourceID}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/3.0/structure/codelist/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/2.1/categoryscheme/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/sdmx/2.1/categorisation/{agencyID}/{resourceID}/{version}"
+    },
+    {
+      "method": "GET",
+      "path": "/1.0/async/status/{uuid}"
+    },
+    {
+      "method": "GET",
+      "path": "/1.0/async/data/{uuid}"
+    },
+    {
+      "method": "GET",
+      "path": "/catalogue/dcat/{agencyID}"
+    },
+    {
+      "method": "GET",
+      "path": "/catalogue/dcat/{agencyID}/{extractionType}"
+    },
+    {
+      "method": "GET",
+      "path": "/catalogue/metabase.txt.gz"
+    },
+    {
+      "method": "GET",
+      "path": "/catalogue/rss/{language}/statistics-update.rss"
+    },
+    {
+      "method": "GET",
+      "path": "/catalogue/toc/TableOfContent.xsd"
+    },
+    {
+      "method": "GET",
+      "path": "/catalogue/toc/txt"
+    },
+    {
+      "method": "GET",
+      "path": "/catalogue/toc/xml"
+    },
+    {
+      "method": "GET",
+      "path": "/statistics/1.0/data/{datasetCode}"
+    }
+  ]
+}
